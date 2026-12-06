@@ -1,50 +1,34 @@
-# Welcome to your Expo app 👋
+# Weather App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A small mobile weather app that shows current conditions for your location and
+for any city you search.
 
-## Get started
+## What it does
 
-1. Install dependencies
+- Asks for location permission on launch and loads weather for where you are.
+- Falls back to a loading screen while the first reading arrives.
+- Shows the temperature, city name, condition icon and a short written summary.
+- Colors the whole screen to match the condition: bright blues for clear sky,
+  dark greys for storms, pale tones for snow and haze, and so on.
+- Includes a city search bar so you can check anywhere else by name.
+- Shows an alert when a city cannot be found and an error message when location
+  permission is denied.
 
-   ```bash
-   npm install
-   ```
+## Condition styling
 
-2. Start the app
+Each weather condition (clear, clouds, rain, drizzle, thunderstorm, snow, mist,
+smoke, haze, dust, sand, ash, squall, tornado) has its own icon, gradient
+background, title and description. All of these live in one place, so new
+conditions are a one-line addition.
 
-   ```bash
-   npx expo start
-   ```
+## Layout
 
-In the output, you'll find options to open the app in a
+- `app/` — screens; `index` is the single weather screen, `_layout` is the shell.
+- `components/` — the weather view and the loading screen.
+- `const/` — the condition-to-style mapping and the weather service key.
+- `types/` — the shape of the weather response.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Notes
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The weather key in `const/index.ts` is committed in plain text. Rotate it and
+move it into environment configuration before sharing or publishing the app.
